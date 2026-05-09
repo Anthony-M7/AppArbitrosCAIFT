@@ -1,24 +1,31 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Stack>
+      {/* 1. Nuestro Menú Principal */}
+      <Stack.Screen 
+        name="index" 
+        options={{ title: 'Menú Principal', headerShown: false }} 
+      />
+      
+      {/* 2. La pantalla de Registro */}
+      <Stack.Screen 
+        name="registro" 
+        options={{ title: 'Nuevo Registro', headerStyle: { backgroundColor: '#28a745' }, headerTintColor: '#fff' }} 
+      />
+      
+      {/* 3. La pantalla de la Lista */}
+      <Stack.Screen 
+        name="personas/index" 
+        options={{ title: 'Directorio CAIFT', headerStyle: { backgroundColor: '#007bff' }, headerTintColor: '#fff' }} 
+      />
+      
+      {/* 4. La pantalla de Detalles/Editar */}
+      <Stack.Screen 
+        name="personas/[id]" 
+        options={{ title: 'Detalles del Personal', headerStyle: { backgroundColor: '#343a40' }, headerTintColor: '#fff' }} 
+      />
+    </Stack>
   );
 }
